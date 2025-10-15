@@ -1,0 +1,82 @@
+/* Basic Reset */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #3f51b5;
+  color: white;
+  text-align: center;
+  padding: 2em 1em;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+header p {
+  font-size: 1.1em;
+}
+
+/* Main Sections */
+main {
+  padding: 2em;
+}
+
+.intro, .projects {
+  margin-bottom: 2em;
+}
+
+h2 {
+  color: #3f51b5;
+  margin-bottom: 0.5em;
+}
+
+/* Project Grid */
+.project-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  justify-content: center;
+}
+
+.project-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5em;
+  width: 30%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.project-card h3 {
+  margin-top: 0;
+  color: #3f51b5;
+}
+
+/* Footer */
+footer {
+  background: #3f51b5;
+  color: white;
+  text-align: center;
+  padding: 1em;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .project-card {
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 1.6em;
+  }
+
+  header p {
+    font-size: 1em;
+  }
+}
