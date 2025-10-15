@@ -1,0 +1,165 @@
+/* --- Global Styles --- */
+
+:root {
+    --primary-color: #771b1b;
+    --secondary-color: #f4f4f9;
+    --text-color: #333;
+    --light-text: #fff;
+    --card-bg: #fff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+/* --- Header & Navigation --- */
+
+header {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Flexbox for horizontal navigation links */
+    gap: 20px;
+}
+
+nav a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- Main Content Sections --- */
+
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 40px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.about-section h2, .projects-section h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+/* --- Projects Layout using Flexbox --- */
+
+.project-container {
+    display: flex;
+    /* Allows the cards to wrap to the next line if the screen is too narrow */
+    flex-wrap: wrap; 
+    /* Distributes space around the items */
+    justify-content: space-between;
+    gap: 20px; /* Space between the project cards */
+}
+
+.project-card {
+    /* Set a basis for the card width to ensure three columns on large screens */
+    flex: 1 1 calc(33.333% - 20px); 
+    /* The 1 1 33.333% means:
+       - flex-grow: 1 (It can grow if extra space is available)
+       - flex-shrink: 1 (It can shrink if necessary)
+       - flex-basis: calc(33.333% - 20px) (Starts at roughly one third of the container width, minus the gap)
+    */
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+/* --- Footer --- */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--text-color);
+    color: var(--light-text);
+    margin-top: 40px;
+}
+
+/* ======================================= */
+/* --- Media Queries for Responsiveness --- */
+/* ======================================= */
+
+/* For screens smaller than 768px (e.g., tablets and large phones) */
+@media (max-width: 768px) {
+    
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 20px;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        justify-content: center; /* Center navigation links */
+    }
+
+    .project-card {
+        /* Change to two columns for smaller screens */
+        flex: 1 1 calc(50% - 10px); /* Roughly 50% width minus half the gap */
+    }
+}
+
+/* For screens smaller than 480px (e.g., mobile phones) */
+@media (max-width: 480px) {
+    
+    main {
+        padding: 10px;
+    }
+    
+    .project-container {
+        /* Stack cards in a single column for mobile view */
+        flex-direction: column; 
+    }
+
+    .project-card {
+        /* Full width for mobile screens */
+        flex-basis: 100%; 
+    }
+
+    nav ul {
+        /* Stack navigation links vertically for very small screens */
+        flex-direction: column;
+        gap: 5px;
+    }
+}
